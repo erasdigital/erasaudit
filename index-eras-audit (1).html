@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eras Audit | Panduan & Template Excel Audit</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#183D32;--deep:#102C25;--sage-soft:#DDE5DA;--ivory:#F7F5EF;--gold:#C5A66A;--ink:#303A35;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:15px/1.65 Inter,system-ui,sans-serif;background:var(--ivory);color:var(--ink)}
+h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--forest);line-height:1.25}
+header{background:var(--deep);color:var(--ivory);padding:48px 18px}
+header h1{color:var(--ivory);font-size:2.1rem}header p{color:var(--sage-soft)}
+.wrap{max-width:1080px;margin:auto}
+main{padding:32px 18px 50px}
+h2{margin:30px 0 14px;font-size:1.4rem}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.card,details{background:#fff;border:1px solid var(--sage-soft);border-radius:18px;padding:20px}
+.card{display:flex;flex-direction:column;gap:10px}
+.card ul,details ol,details ul{padding-left:20px}
+summary{cursor:pointer;font-weight:600;color:var(--forest)}
+small{font-weight:600;color:var(--forest)}
+details{margin-bottom:8px}
+.btn{display:block;text-align:center;margin-top:auto;background:var(--forest);color:var(--ivory);border-radius:99px;padding:11px;font-weight:600;text-decoration:none}
+.btn:hover{background:var(--deep)}
+.btn.off{background:var(--sage-soft);color:var(--forest)}
+footer{border-top:3px solid var(--gold);padding:22px 18px;text-align:center}
+header{padding:14px 18px}header h1{font-size:1.4rem}header p{font-size:13px}
+main{padding:12px 18px 40px}main h2{margin:8px 0 10px;font-size:1.15rem}
+.wrap{max-width:1280px}
+#list{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#list .card{padding:12px;border-radius:14px;gap:6px;font-size:13px;line-height:1.45}
+#list h3{font-size:.95rem}#list ul,#list small{display:none}
+#list .btn{padding:8px;font-size:13px}
+#list .paket{grid-column:1/-1;order:-1;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;border:2px solid var(--gold)}
+#list .paket .btn{margin:0;padding:9px 24px}
+@media(max-width:900px){
+header p{display:none}
+#list{grid-template-columns:1fr;gap:8px}
+#list .card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
+#list .card p{display:none}
+#list .btn{margin:0;padding:8px 14px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Eras Audit</h1>
+<p>Panduan pemeriksaan dan template Excel untuk audit internal. Bukan jasa audit resmi KAP.</p>
+</div></header>
+<main class="wrap">
+<h2>Pilih Jenis Audit</h2>
+<div class="grid" id="list"></div>
+<h2>Dasar Audit</h2>
+<details><summary>Tahapan audit internal</summary><ol><li>Tentukan tujuan, ruang lingkup, dan area berisiko.</li><li>Pahami proses dan pengendaliannya.</li><li>Susun program audit.</li><li>Kumpulkan dan uji bukti.</li><li>Konfirmasi temuan ke pemilik proses.</li><li>Buat laporan dan pantau tindak lanjut.</li></ol></details>
+<details><summary>Teknik mengumpulkan bukti</summary><ul><li>Inspeksi dokumen dan fisik aset</li><li>Observasi proses</li><li>Konfirmasi pihak ketiga</li><li>Hitung ulang</li><li>Tracing (dokumen ke buku) dan vouching (buku ke dokumen)</li></ul></details>
+<details><summary>Menulis temuan (5C)</summary><ul><li>Kondisi: yang ditemukan</li><li>Kriteria: yang seharusnya</li><li>Cause: penyebabnya</li><li>Consequence: dampaknya</li><li>Corrective action: rekomendasi</li></ul></details>
+</main>
+<footer>© ERAS DIGITAL</footer>
+<script>
+// ISI LINK CHECKOUT DI SINI (antara tanda kutip). Contoh: "https://lynk.id/..."
+const LINK={lapkeu:"https://lynk.id/3048346394/4de6kqdnnd55/checkout",stok:"https://lynk.id/3048346394/ynx2ke4yo1x5/checkout",kas:"https://lynk.id/3048346394/gmo1g927ljk9/checkout",piutang:"https://lynk.id/3048346394/dqlev83d9k40/checkout",utang:"https://lynk.id/3048346394/92k7wjlrw32g/checkout",jual:"https://lynk.id/3048346394/1qe732zr3w56/checkout",aset:"https://lynk.id/3048346394/j3x1401ndkmp/checkout",gaji:"https://lynk.id/3048346394/81e4dkjw5no4/checkout",pajak:"https://lynk.id/3048346394/63ex673yejz1/checkout",ops:"https://lynk.id/3048346394/3ve02gz4emyp/checkout",paket:"https://lynk.id/3048346394/owxvkg9zgne1/checkout"};
+
+const A=[
+["lapkeu","Audit Laporan Keuangan","Menilai kewajaran angka di laporan keuangan.",["Cocokkan neraca saldo dengan buku besar","Uji saldo akun material ke bukti","Periksa jurnal penyesuaian dan pisah batas"]],
+["stok","Audit Stock Opname","Memastikan persediaan fisik sesuai catatan.",["Hitung fisik dengan tim terpisah","Telusuri selisih qty dan nilai","Tandai barang rusak atau lambat bergerak"]],
+["kas","Audit Kas & Bank","Memeriksa keberadaan dan keamanan kas.",["Cash opname mendadak","Rekonsiliasi bank","Cek otorisasi pengeluaran"]],
+["piutang","Audit Piutang","Menguji saldo dan ketertagihan piutang.",["Konfirmasi saldo ke pelanggan","Analisis umur piutang","Cek pelunasan setelah tutup buku"]],
+["utang","Audit Pembelian & Utang","Mencegah bayar ganda dan utang tak tercatat.",["Cocokkan PO, penerimaan, dan faktur","Cari faktur ganda","Konfirmasi saldo ke pemasok"]],
+["jual","Audit Penjualan","Memastikan penjualan nyata dan lengkap.",["Cocokkan order, surat jalan, invoice","Cek nomor dokumen yang loncat","Periksa diskon dan retur"]],
+["aset","Audit Aset Tetap","Memeriksa keberadaan dan nilai aset.",["Cek fisik dan kode aset","Uji bukti perolehan dan pelepasan","Hitung ulang penyusutan"]],
+["gaji","Audit Payroll","Memastikan gaji dibayar tepat ke orang yang berhak.",["Cocokkan daftar gaji dengan data karyawan","Uji absensi dan lembur","Cek potongan dan rekening ganda"]],
+["pajak","Review Pajak","Memeriksa kepatuhan hitung, setor, dan lapor.",["Ekualisasi omzet dengan SPT","Uji PPN dan PPh potong pungut","Cek tanggal setor dan lapor"]],
+["ops","Audit Operasional & SOP","Menilai apakah proses berjalan sesuai aturan.",["Bandingkan praktik dengan SOP","Periksa pemisahan tugas","Catat hambatan dan pemborosan"]]
+];
+
+const JUDUL={'lapkeu': 'Template Audit Internal PSAK 118: Cek Kesiapan Laporan Keuangan 2027 (Excel)', 'stok': 'Template Excel Audit Stock Opname + Berita Acara', 'kas': 'Template Excel Audit Kas & Bank: Rekonsiliasi Otomatis', 'gaji': 'Template Excel Audit Payroll Otomatis', 'pajak': 'Template Excel Review Pajak Otomatis: PPN, PPh, dan Ekualisasi', 'ops': 'Template Excel Audit Operasional & SOP: Temuan Otomatis'};
+const tombol=(key,label)=>LINK[key]
+  ?`<a class="btn" href="${LINK[key]}" target="_blank" rel="noopener">${label}</a>`
+  :`<span class="btn off">Segera tersedia</span>`;
+
+document.getElementById("list").innerHTML=A.map(([k,n,d,p])=>
+  `<article class="card"><h3>${n}</h3><p>${d}</p><ul>${p.map(x=>`<li>${x}</li>`).join("")}</ul><small>${JUDUL[k]||"Template Excel"}</small>${tombol(k,"Beli Template")}</article>`
+).join("")+
+  `<article class="card paket"><div><h3>Paket Audit Lengkap Excel</h3><span>6 Modul Saling Terhubung</span></div>${tombol("paket","Beli Paket")}</article>`;
+</script>
+</body>
+</html>
